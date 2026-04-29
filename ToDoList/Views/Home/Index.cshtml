@@ -2,7 +2,71 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="menu">
+                <p class="menu-title">FAVORITE</p>
+                <div class="menu-item active">My Task</div>
+                <div class="menu-item">+ New dashboard</div>
+            </div>
+        </aside>
+
+        <!-- Overlay -->
+        <div class="overlay" onclick="toggleSidebar()"></div>
+
+        <!-- Main -->
+        <main class="main">
+
+            <!-- Top blue bar -->
+            <header class="topbar"></header>
+
+            <div class="content">
+
+                <!-- LEFT SIDE -->
+                <div class="left">
+
+                    <div class="header-content">
+                        <button class="burger-btn" onclick="toggleSidebar()">☰</button>
+
+                        <div class="title">
+                            <h2>My Task</h2>
+                        </div>
+
+                        <button class="add-btn">+ Add new</button>
+                    </div>
+
+                    <section class="tasks">
+                        <h4>TODAY TASK</h4>
+                        <p class="add-task">+ Add a task</p>
+                    </section>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <aside class="calendar">
+                    <div class="calendar-header">Calendar</div>
+                    <div class="calendar-grid" id="calendar"></div>
+                </aside>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,31 +1,238 @@
-html {
-  font-size: 14px;
+
+/* =======================
+   RESET
+======================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-@media (min-width: 768px) {
-  html {
+html {
     font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f6fa;
+    color: #222;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* =======================
+   APP LAYOUT
+======================= */
+.app {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    height: 100vh;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* =======================
+   SIDEBAR
+======================= */
+.sidebar {
+    background: #f1f2f7;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.menu-title {
+    font-size: 0.75rem;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.menu-item {
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+    .menu-item.active {
+        background: #dcdcf7;
+        font-weight: 600;
+    }
+
+/* =======================
+   OVERLAY
+======================= */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 50;
+}
+
+    .overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+/* =======================
+   MAIN
+======================= */
+.main {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* TOP BAR */
+.topbar {
+    height: 70px;
+    background: linear-gradient(90deg, #3f3bd9, #6c63ff);
+}
+
+/* =======================
+   CONTENT LAYOUT
+======================= */
+.content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    align-items: start; /* ключ */
+}
+
+/* левая колонка */
+.left {
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: 20px;
+}
+
+
+/* HEADER ROW */
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* TITLE */
+.title h2 {
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 600;
+}
+
+/* BUTTON */
+.add-btn {
+    background: #5c54ff;
+    border: none;
+    padding: 10px 18px;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* =======================
+   TASKS
+======================= */
+.tasks {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+    .tasks h4 {
+        font-size: 0.9rem;
+        color: #777;
+        margin-bottom: 10px;
+    }
+
+.add-task {
+    color: #4a6cff;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* =======================
+   CALENDAR
+======================= */
+/* календарь строго по верхнему краю */
+.calendar {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+
+    align-self: start;
+    margin-top: 68px; /* компенсирует header */
+}
+
+.calendar-header {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    color: #777;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+    .calendar-grid div {
+        text-align: center;
+        padding: 8px;
+        font-size: 0.75rem;
+        border-radius: 6px;
+    }
+
+    .calendar-grid .today {
+        border: 2px solid #4a6cff;
+        border-radius: 50%;
+    }
+
+/* =======================
+   BURGER
+======================= */
+.burger-btn {
+    display: none;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* =======================
+   MOBILE
+======================= */
+@media (max-width: 900px) {
+
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .burger-btn {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        height: 100%;
+        width: 240px;
+        z-index: 100;
+        background: #f1f2f7;
+        transition: 0.3s;
+    }
+
+        .sidebar.open {
+            left: 0;
+        }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar {
+        position: static;
+    }
 }
