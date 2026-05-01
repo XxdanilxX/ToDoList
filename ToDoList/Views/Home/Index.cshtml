@@ -1,72 +1,163 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- =====================================================
+         META / HEAD
+         ===================================================== -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Task Dashboard</title>
+
+    <!-- Основные стили приложения -->
     <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
 
+    <!-- =====================================================
+         APP ROOT
+         ===================================================== -->
     <div class="app">
 
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
-            <div class="menu">
-                <p class="menu-title">FAVORITE</p>
-                <div class="menu-item active">My Task</div>
-                <div class="menu-item">+ New dashboard</div>
-            </div>
+        <!-- =================================================
+             SIDEBAR — список дашбордов / списков задач
+             ================================================= -->
+        <aside class="sidebar">
+            <!-- Динамически заполняется через JS -->
+            <div id="menu"></div>
         </aside>
 
-        <!-- Overlay -->
-        <div class="overlay" onclick="toggleSidebar()"></div>
 
-        <!-- Main -->
+        <!-- =================================================
+             MAIN — основная рабочая зона
+             ================================================= -->
         <main class="main">
 
-            <!-- Top blue bar -->
+            <!-- Верхняя панель (пока декоративная) -->
             <header class="topbar"></header>
 
+
+            <!-- =============================================
+                 CONTENT — основная сетка (tasks + calendar)
+                 ============================================= -->
             <div class="content">
 
-                <!-- LEFT SIDE -->
+                <!-- =========================================
+                     LEFT — задачи
+                     ========================================= -->
                 <div class="left">
 
+                    <!-- Заголовок списка + кнопка -->
                     <div class="header-content">
-                        <button class="burger-btn" onclick="toggleSidebar()">☰</button>
+                        <!-- Название активного списка -->
+                        <h2 id="listTitle"></h2>
 
-                        <div class="title">
-                            <h2>My Task</h2>
-                        </div>
-
-                        <button class="add-btn">+ Add new</button>
+                        <!-- Создание нового списка -->
+                        <button class="btn" onclick="openListModal()">
+                            + Add list
+                        </button>
                     </div>
 
-                    <section class="tasks">
-                        <h4>TODAY TASK</h4>
-                        <p class="add-task">+ Add a task</p>
-                    </section>
+                    <!-- Контейнер задач (рендерится JS) -->
+                    <section class="tasks" id="tasks"></section>
 
                 </div>
 
-                <!-- RIGHT SIDE -->
+
+                <!-- =========================================
+                     RIGHT — календарь
+                     ========================================= -->
                 <aside class="calendar">
-                    <div class="calendar-header">Calendar</div>
+
+                    <!-- Навигация по месяцам -->
+                    <div class="calendar-header">
+                        <button class="nav-btn" onclick="prevMonth()">‹</button>
+
+                        <!-- Текущий месяц/год -->
+                        <span id="calendarTitle"></span>
+
+                        <button class="nav-btn" onclick="nextMonth()">›</button>
+                    </div>
+
+                    <!-- Сетка дней -->
                     <div class="calendar-grid" id="calendar"></div>
+
+                    <!-- Сброс фильтра по дате -->
+                    <button class="clear-btn" onclick="clearFilter()">
+                        ✔ Clear
+                    </button>
+
                 </aside>
 
             </div>
-
         </main>
-
     </div>
 
+
+    <!-- =====================================================
+         MODALS
+         ===================================================== -->
+    <!-- ================= TASK MODAL ================= -->
+    <div class="modal" id="taskModal">
+        <div class="modal-box">
+
+            <h3>Task</h3>
+
+            <!-- Название задачи -->
+            <input id="taskTitle" placeholder="Task name" />
+
+            <!-- Дата задачи -->
+            <input type="date" id="taskDate" />
+
+            <!-- Действия -->
+            <div class="modal-actions">
+                <button class="btn" onclick="saveTask()">Save</button>
+                <button class="btn gray" onclick="closeTaskModal()">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ================= LIST MODAL ================= -->
+    <div class="modal" id="listModal">
+        <div class="modal-box">
+
+            <h3>List</h3>
+
+            <!-- Название списка -->
+            <input id="listName" placeholder="List name" />
+
+            <div class="modal-actions">
+                <button class="btn" onclick="saveList()">Save</button>
+                <button class="btn gray" onclick="closeListModal()">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         CONTEXT MENUS — правый клик
+         ===================================================== -->
+    <!-- Контекстное меню задачи -->
+    <div class="context-menu" id="taskMenu">
+        <div onclick="openTaskModal(context.taskId)">Edit</div>
+        <div onclick="deleteTask()">Delete</div>
+    </div>
+
+    <!-- Контекстное меню списка -->
+    <div class="context-menu" id="listMenu">
+        <div onclick="openListModal(context.listId)">Edit</div>
+        <div onclick="deleteList()">Delete</div>
+    </div>
+
+
+    <!-- =====================================================
+         SCRIPTS
+         ===================================================== -->
     <script src="script.js"></script>
+
 </body>
 </html>

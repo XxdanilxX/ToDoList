@@ -1,44 +1,44 @@
-
-/* =======================
+/* =========================================================
    RESET
-======================= */
+   ========================================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    font-size: 16px;
-}
+/* =========================================================
+   BASE
+   ========================================================= */
 
 body {
-    font-family: 'Segoe UI', sans-serif;
+    font-family: "Segoe UI", sans-serif;
     background: #f5f6fa;
-    color: #222;
 }
 
-/* =======================
-   APP LAYOUT
-======================= */
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
 .app {
     display: grid;
     grid-template-columns: 240px 1fr;
     height: 100vh;
 }
 
-/* =======================
+/* =========================================================
    SIDEBAR
-======================= */
+   ========================================================= */
+
 .sidebar {
     background: #f1f2f7;
     padding: 20px;
-    transition: 0.3s;
 }
 
 .menu-title {
-    font-size: 0.75rem;
-    color: #999;
+    font-size: 12px;
+    color: #888;
     margin-bottom: 10px;
 }
 
@@ -46,193 +46,226 @@ body {
     padding: 10px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 0.9rem;
-    color: #555;
 }
 
     .menu-item.active {
         background: #dcdcf7;
-        font-weight: 600;
     }
 
-/* =======================
-   OVERLAY
-======================= */
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.4);
-    opacity: 0;
-    visibility: hidden;
-    transition: 0.3s;
-    z-index: 50;
-}
-
-    .overlay.active {
-        opacity: 1;
-        visibility: visible;
-    }
-
-/* =======================
+/* =========================================================
    MAIN
-======================= */
+   ========================================================= */
+
 .main {
     display: flex;
     flex-direction: column;
-    height: 100vh;
 }
 
-/* TOP BAR */
 .topbar {
-    height: 70px;
+    height: 60px;
     background: linear-gradient(90deg, #3f3bd9, #6c63ff);
 }
 
-/* =======================
-   CONTENT LAYOUT
-======================= */
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
 .content {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 20px;
     padding: 20px;
-    align-items: start; /* ключ */
 }
 
-/* левая колонка */
 .left {
-    display: grid;
-    grid-template-rows: auto auto;
+    display: flex;
+    flex-direction: column;
     gap: 20px;
 }
 
+/* =========================================================
+   HEADER
+   ========================================================= */
 
-/* HEADER ROW */
 .header-content {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-/* TITLE */
-.title h2 {
-    font-size: clamp(20px, 2vw, 28px);
-    font-weight: 600;
-}
+/* =========================================================
+   BUTTONS
+   ========================================================= */
 
-/* BUTTON */
-.add-btn {
+.btn {
     background: #5c54ff;
     border: none;
-    padding: 10px 18px;
     color: white;
+    padding: 4px 8px;
     border-radius: 20px;
     cursor: pointer;
-    font-size: 0.9rem;
 }
 
-/* =======================
+    .btn.gray {
+        background: #ccc;
+    }
+
+/* =========================================================
    TASKS
-======================= */
+   ========================================================= */
+
 .tasks {
     background: white;
     padding: 20px;
-    border-radius: 15px;
+    border-radius: 12px;
 }
 
     .tasks h4 {
-        font-size: 0.9rem;
-        color: #777;
         margin-bottom: 10px;
+        font-size: 20px;
     }
 
 .add-task {
     color: #4a6cff;
     cursor: pointer;
-    font-size: 0.9rem;
+    margin-bottom: 10px;
 }
 
-/* =======================
+/* =========================================================
+   TASK ITEM
+   ========================================================= */
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f3f4ff;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 6px;
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task.completed span {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.star {
+    cursor: pointer;
+    color: #ccc;
+}
+
+    .star.active {
+        color: gold;
+    }
+
+/* =========================================================
    CALENDAR
-======================= */
-/* календарь строго по верхнему краю */
+   ========================================================= */
+
 .calendar {
     background: white;
     padding: 20px;
-    border-radius: 15px;
-
-    align-self: start;
-    margin-top: 68px; /* компенсирует header */
+    border-radius: 12px;
 }
 
 .calendar-header {
-    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 10px;
-    color: #777;
+}
+
+    .calendar-header span {
+        flex: 1;
+        text-align: center;
+        font-weight: 600;
+    }
+
+.nav-btn {
+    background: #eee;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
+    gap: 5px;
 }
 
     .calendar-grid div {
         text-align: center;
         padding: 8px;
-        font-size: 0.75rem;
         border-radius: 6px;
+        cursor: pointer;
     }
 
-    .calendar-grid .today {
-        border: 2px solid #4a6cff;
-        border-radius: 50%;
+    .calendar-grid .active {
+        background: #4a6cff;
+        color: white;
     }
 
-/* =======================
-   BURGER
-======================= */
-.burger-btn {
+.clear-btn {
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
     display: none;
-    font-size: 24px;
-    background: none;
-    border: none;
-    cursor: pointer;
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
 }
 
-/* =======================
-   MOBILE
-======================= */
-@media (max-width: 900px) {
-
-    .app {
-        grid-template-columns: 1fr;
+    .modal.active {
+        display: flex;
     }
 
-    .burger-btn {
-        display: block;
+.modal-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+/* =========================================================
+   CONTEXT MENU
+   ========================================================= */
+
+.context-menu {
+    position: fixed;
+    background: white;
+    display: none;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+    .context-menu div {
+        padding: 10px;
+        cursor: pointer;
     }
 
-    .sidebar {
-        position: fixed;
-        left: -240px;
-        top: 0;
-        height: 100%;
-        width: 240px;
-        z-index: 100;
-        background: #f1f2f7;
-        transition: 0.3s;
-    }
-
-        .sidebar.open {
-            left: 0;
+        .context-menu div:hover {
+            background: #eee;
         }
-
-    .content {
-        grid-template-columns: 1fr;
-    }
-
-    .calendar {
-        position: static;
-    }
-}
